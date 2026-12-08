@@ -1,0 +1,118 @@
+/* Superficies y controles compartidos de la ferretería. */
+:root {
+    --texto-principal: #202940;
+    --texto-secundario: #4d5970;
+    --fondo-principal: #f4f6fa;
+    --border-color: #d8dfeb;
+    --border-focus: #5145a5;
+    --gradiente-primario: #5145a5;
+    --fondo-sidebar: #182238;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+::selection {
+    background: #e2dcff;
+    color: #292050;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--border-focus, #5145a5);
+    outline-offset: 3px;
+}
+
+.barra-lateral {
+    background: var(--fondo-sidebar);
+}
+
+.barra-lateral :focus-visible {
+    outline-color: #c8beff;
+}
+
+.area-contenido {
+    min-width: 0;
+    background: var(--fondo-principal);
+    color: var(--texto-principal);
+    font-weight: 400;
+}
+
+.area-contenido :is(h1, h2) {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+:where(input, textarea)::placeholder {
+    color: var(--texto-secundario);
+    opacity: 1;
+}
+
+.area-contenido :is(th, td, .valor-tarjeta) {
+    font-variant-numeric: tabular-nums;
+}
+
+.area-contenido :is(table thead, table th) {
+    background: #edf0f7;
+    color: #303a55;
+}
+
+.area-contenido table tbody tr:focus-within {
+    background: #f0edff;
+}
+
+.area-contenido :is(.tabla-container, .categorias-tabla-container) {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+}
+
+.area-contenido .tarjetas-resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.875rem;
+}
+
+.area-contenido .tarjeta {
+    width: auto;
+    min-width: 0;
+    align-items: flex-start;
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    padding: 1rem 1.125rem;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.area-contenido .tarjeta:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.area-contenido .contenido-tarjeta {
+    text-align: start;
+}
+
+.area-contenido .titulo-tarjeta {
+    color: var(--texto-secundario);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.area-contenido .valor-tarjeta {
+    color: var(--texto-principal);
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .area-contenido .tarjetas-resumen {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .area-contenido .tarjeta {
+        transition: none;
+    }
+}
