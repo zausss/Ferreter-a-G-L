@@ -4,7 +4,6 @@
 
             let categorias = [];
             let categoriaEditando = null;
-            let timeoutBusqueda = null;
 
             // Cargar categorías al iniciar la página
             document.addEventListener('DOMContentLoaded', function() {
@@ -75,6 +74,8 @@
                     }
                 });
 
+                document.getElementById('filtro-estado-categoria').addEventListener('change', buscarCategorias);
+
                 // Event listener para el campo de búsqueda
                 const campoBusqueda = document.getElementById('campo-busqueda');
                 if (campoBusqueda) {
@@ -117,7 +118,7 @@
                     
                     if (data.success) {
                         categorias = data.categorias;
-                        mostrarCategorias(categorias);
+                        buscarCategorias();
                         actualizarEstadisticas();
                     } else {
                         mostrarError('Error al cargar las categorías');
@@ -138,11 +139,12 @@
             function mostrarCategorias(listaCategorias) {
                 const cuerpoTabla = document.getElementById('cuerpo-tabla-categorias');
                 const estadoVacio = document.getElementById('estado-vacio');
+                document.getElementById('categorias-sin-resultados').hidden = !categorias.length || !!listaCategorias.length;
                 const tabla = document.getElementById('tabla-categorias');
 
                 if (listaCategorias.length === 0) {
                     tabla.style.display = 'none';
-                    estadoVacio.style.display = 'block';
+                    estadoVacio.style.display = categorias.length ? 'none' : 'block';
                     return;
                 }
 
@@ -153,29 +155,30 @@
 
                 listaCategorias.forEach(categoria => {
                     const fila = document.createElement('tr');
+                    fila.setAttribute('role', 'row');
                     const fechaCreacion = new Date(categoria.fecha_creacion).toLocaleDateString('es-CO');
                     
                     fila.innerHTML = `
-                        <td>
+                        <td role="cell"><span class="categoria-celda-etiqueta" aria-hidden="true">Código</span>
                             <span class="codigo-categoria">${categoria.codigo_categoria}</span>
                         </td>
-                        <td>
+                        <td role="cell"><span class="categoria-celda-etiqueta" aria-hidden="true">Nombre</span>
                             <span class="nombre-categoria">${categoria.nombre_categoria}</span>
                         </td>
-                        <td>
+                        <td role="cell"><span class="categoria-celda-etiqueta" aria-hidden="true">Descripción</span>
                             <span class="descripcion-categoria" title="${categoria.descripcion || 'Sin descripción'}">
                                 ${categoria.descripcion || 'Sin descripción'}
                             </span>
                         </td>
-                        <td>
+                        <td role="cell"><span class="categoria-celda-etiqueta" aria-hidden="true">Estado</span>
                             <span class="${categoria.activo ? 'estado-activo' : 'estado-inactivo'}">
                                 ${categoria.activo ? 'Activa' : 'Inactiva'}
                             </span>
                         </td>
-                        <td>
+                        <td role="cell"><span class="categoria-celda-etiqueta" aria-hidden="true">Fecha de creación</span>
                             <span class="fecha-categoria">${fechaCreacion}</span>
                         </td>
-                        <td>
+                        <td role="cell"><span class="categoria-celda-etiqueta" aria-hidden="true">Acciones</span>
                             <div class="acciones-categoria">
                                 <button class="btn-accion btn-ver" data-action="ver-categoria" data-id="${categoria.id}" title="Ver detalles">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -425,21 +428,14 @@
             // ==========================================
 
             function buscarCategorias() {
-                const termino = document.getElementById('campo-busqueda').value.toLowerCase();
-                
-                if (timeoutBusqueda) {
-                    clearTimeout(timeoutBusqueda);
-                }
-                
-                timeoutBusqueda = setTimeout(() => {
-                    const categoriasFiltradas = categorias.filter(categoria => 
-                        categoria.codigo_categoria.toLowerCase().includes(termino) ||
-                        categoria.nombre_categoria.toLowerCase().includes(termino) ||
-                        (categoria.descripcion && categoria.descripcion.toLowerCase().includes(termino))
-                    );
-                    
-                    mostrarCategorias(categoriasFiltradas);
-                }, 300);
+                const termino = document.getElementById('campo-busqueda').value.trim().toLowerCase();
+                const estado = document.getElementById('filtro-estado-categoria').value;
+                const filtradas = categorias.filter(categoria => {
+                    const coincideEstado = !estado || Boolean(categoria.activo) === (estado === 'activa');
+                    const campos = [categoria.codigo_categoria, categoria.nombre_categoria, categoria.descripcion];
+                    return coincideEstado && campos.some(campo => (campo || '').toLowerCase().includes(termino));
+                });
+                mostrarCategorias(filtradas);
             }
 
             // ==========================================
