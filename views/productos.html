@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/alerts.css">
     <link rel="stylesheet" href="/css/refinamiento.css">
 </head>
-<body>
+<body class="pagina-listado">
 <div class="contenedor-principal">
         <aside class="barra-lateral">
             <div class="encabezado-barra-lateral">
@@ -137,16 +137,16 @@
                 <div class="filtros-container">
                     <div class="filtros-grupo">
                         <div class="campo-busqueda">
-                            <input type="text" id="buscar-producto" placeholder="Buscar producto...">
+                            <input type="text" id="buscar-producto" aria-label="Buscar producto" placeholder="Buscar producto...">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                                 <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd" />
                             </svg>
                         </div>
-                        <select id="filtro-categoria" class="select-filtro">
+                        <select id="filtro-categoria" aria-label="Categoría" class="select-filtro">
                             <option value="">Todas las categorías</option>
                             <!-- Categorías se cargan dinámicamente -->
                         </select>
-                        <select id="filtro-estado" class="select-filtro">
+                        <select id="filtro-estado" aria-label="Estado" class="select-filtro">
                             <option value="">Todos los estados</option>
                             <option value="activo">Activo</option>
                             <option value="inactivo">Inactivo</option>
@@ -156,23 +156,23 @@
 
                 <!-- Tabla de productos -->
                 <div class="tabla-container">
-                    <table class="tabla-productos">
-                        <thead>
-                            <tr>
-                                <th>Código</th>
-                                <th>Nombre</th>
-                                <th>Categoría</th>
-                                <th>Precio Venta</th>
-                                <th>Precio Compra</th>
-                                <th>Stock</th>
-                                <th>Ubicación</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
+                    <table role="table" class="tabla-productos">
+                        <thead role="rowgroup">
+                            <tr role="row">
+                                <th scope="col" role="columnheader">Código</th>
+                                <th scope="col" role="columnheader">Nombre</th>
+                                <th scope="col" role="columnheader">Categoría</th>
+                                <th scope="col" role="columnheader">Precio Venta</th>
+                                <th scope="col" role="columnheader">Precio Compra</th>
+                                <th scope="col" role="columnheader">Stock</th>
+                                <th scope="col" role="columnheader">Ubicación</th>
+                                <th scope="col" role="columnheader">Estado</th>
+                                <th scope="col" role="columnheader">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="tabla-productos-body">
+                        <tbody role="rowgroup" id="tabla-productos-body">
                             <!-- Los productos se cargarán aquí dinámicamente -->
-                            <tr>
+                            <tr role="row">
                                 <td>FER001</td>
                                 <td>Martillo de Garra 16oz</td>
                                 <td>Herramientas</td>
@@ -194,7 +194,7 @@
                                     </div>
                                 </td>
                             </tr>
-                            <tr>
+                            <tr role="row">
                                 <td>FER002</td>
                                 <td>Destornillador Phillips #2</td>
                                 <td>Herramientas</td>
@@ -216,7 +216,7 @@
                                     </div>
                                 </td>
                             </tr>
-                            <tr>
+                            <tr role="row">
                                 <td>MAT001</td>
                                 <td>Cemento Portland 50kg</td>
                                 <td>Materiales</td>

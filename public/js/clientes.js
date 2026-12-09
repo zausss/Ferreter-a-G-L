@@ -184,24 +184,24 @@ function mostrarClientes() {
     }
     
     const html = clientesPagina.map(cliente => `
-        <tr>
-            <td>
+        <tr role="row">
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Documento</span><div class="catalogo-valor">
                 <strong>${cliente.tipo_documento}</strong><br>
                 ${cliente.numero_documento}
-            </td>
-            <td>
+            </div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Nombre completo</span><div class="catalogo-valor">
                 <strong>${cliente.nombre} ${cliente.apellido || ''}</strong>
-            </td>
-            <td>${cliente.telefono || '-'}</td>
-            <td>${cliente.email || '-'}</td>
-            <td>${cliente.ciudad || '-'}</td>
-            <td>
+            </div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Teléfono</span><div class="catalogo-valor">${cliente.telefono || '-'}</div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Correo</span><div class="catalogo-valor">${cliente.email || '-'}</div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Ciudad</span><div class="catalogo-valor">${cliente.ciudad || '-'}</div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Estado</span><div class="catalogo-valor">
                 <span class="estado-badge estado-${cliente.estado}">
                     ${formatearEstado(cliente.estado)}
                 </span>
-            </td>
-            <td>${formatearFecha(cliente.fecha_creacion)}</td>
-            <td>
+            </div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Fecha de registro</span><div class="catalogo-valor">${formatearFecha(cliente.fecha_creacion)}</div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Acciones</span><div class="catalogo-valor">
                 <div class="acciones-grupo">
                     <button class="boton boton-info boton-sm" 
                             onclick="editarCliente(${cliente.id})" 
@@ -228,7 +228,7 @@ function mostrarClientes() {
                         Eliminar
                     </button>
                 </div>
-            </td>
+            </div></td>
         </tr>
     `).join('');
     
@@ -238,8 +238,8 @@ function mostrarClientes() {
 // Mostrar estado de carga
 function mostrarCargando() {
     elements.tbodyClientes.innerHTML = `
-        <tr class="fila-cargando">
-            <td colspan="8" class="text-center">
+        <tr role="row" class="fila-cargando">
+            <td role="cell" colspan="8" class="text-center">
                 <div class="spinner-carga">
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
                         <path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q17 0 28.5 11.5T520-840q0 17-11.5 28.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160q133 0 226.5-93.5T800-480q0-17 11.5-28.5T840-520q17 0 28.5 11.5T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z"/>
@@ -254,8 +254,8 @@ function mostrarCargando() {
 // Mostrar tabla vacía
 function mostrarTablaVacia(mensaje = 'No se encontraron clientes') {
     elements.tbodyClientes.innerHTML = `
-        <tr>
-            <td colspan="8" class="text-center" style="padding: 50px;">
+        <tr role="row">
+            <td role="cell" colspan="8" class="text-center" style="padding: 50px;">
                 <div style="color: #6c757d; font-size: 16px;">
                     <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="currentColor" style="margin-bottom: 15px;">
                         <path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/>

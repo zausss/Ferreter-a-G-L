@@ -287,8 +287,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (productosPagina.length === 0) {
             elementos.tbodyProductos.innerHTML = `
-                <tr>
-                    <td colspan="8" style="text-align: center; padding: 2rem; color: #6b7280;">
+                <tr role="row">
+                    <td role="cell" colspan="8" style="text-align: center; padding: 2rem; color: #6b7280;">
                         No se encontraron productos que coincidan con los filtros
                     </td>
                 </tr>
@@ -305,29 +305,30 @@ document.addEventListener('DOMContentLoaded', function() {
     // Crear fila de producto para la tabla
     function crearFilaProducto(producto) {
         const fila = document.createElement('tr');
+        fila.setAttribute('role', 'row');
         
         const estado = obtenerEstadoStock(producto.stock, producto.stockMinimo);
         
         fila.innerHTML = `
-            <td><code>${producto.codigo}</code></td>
-            <td><strong>${producto.nombre}</strong></td>
-            <td>${producto.categoria || 'Sin categoría'}</td>
-            <td><strong>${producto.stock}</strong></td>
-            <td>${producto.stockMinimo}</td>
-            <td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Código</span><div class="catalogo-valor"><code>${producto.codigo}</code></div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Producto</span><div class="catalogo-valor"><strong>${producto.nombre}</strong></div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Categoría</span><div class="catalogo-valor">${producto.categoria || 'Sin categoría'}</div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Stock actual</span><div class="catalogo-valor"><strong>${producto.stock}</strong></div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Stock mínimo</span><div class="catalogo-valor">${producto.stockMinimo}</div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Estado</span><div class="catalogo-valor">
                 <span class="estado-stock estado-${estado.clase}">
                     ${estado.texto}
                 </span>
-            </td>
-            <td>${formatearMoneda(producto.precio)}</td>
-            <td>
+            </div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Precio</span><div class="catalogo-valor">${formatearMoneda(producto.precio)}</div></td>
+            <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Acciones</span><div class="catalogo-valor">
                 <button class="btn-tabla entrada" onclick="abrirModalMovimiento(${producto.id}, 'entrada')">
                     + Entrada
                 </button>
                 <button class="btn-tabla salida" onclick="abrirModalMovimiento(${producto.id}, 'salida')">
                     - Salida
                 </button>
-            </td>
+            </div></td>
         `;
         
         return fila;
@@ -347,8 +348,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mostrar indicador de carga
     function mostrarCargando() {
         elementos.tbodyProductos.innerHTML = `
-            <tr class="fila-cargando">
-                <td colspan="8">
+            <tr role="row" class="fila-cargando">
+                <td role="cell" colspan="8">
                     <div class="indicador-carga">
                         <svg class="spinner" viewBox="0 0 50 50">
                             <circle class="path" cx="25" cy="25" r="20" fill="none" stroke="#007bff" stroke-width="5"></circle>
@@ -363,8 +364,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mostrar mensaje de error
     function mostrarError(mensaje) {
         elementos.tbodyProductos.innerHTML = `
-            <tr>
-                <td colspan="8" style="text-align: center; padding: 2rem; color: #dc2626;">
+            <tr role="row">
+                <td role="cell" colspan="8" style="text-align: center; padding: 2rem; color: #dc2626;">
                     ⚠️ ${mensaje}
                 </td>
             </tr>

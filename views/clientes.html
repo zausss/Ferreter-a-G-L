@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="/css/refinamiento.css">
 
 </head>
-<body>
+<body class="pagina-listado">
     <div class="contenedor-principal">
         <aside class="barra-lateral">
             <div class="encabezado-barra-lateral">
@@ -146,7 +146,7 @@
                     </div>
 
                     <div class="grupo-filtro">
-                        <label for="filtro-estado">Estado:</label>
+                        <label for="filtro-estados">Estado:</label>
                         <select id="filtro-estados">
                             <option value="todos">Todos</option>
                             <option value="activo" selected>Activo</option>
@@ -168,21 +168,21 @@
         <!-- Tabla de Clientes -->
         <div class="tarjeta-tabla">
             <div class="tabla-contenedor">
-                <table class="tabla-datos" id="tabla-clientes">
-                    <thead>
-                        <tr>
-                            <th>Documento</th>
-                            <th>Nombre Completo</th>
-                            <th>Teléfono</th>
-                            <th>Email</th>
-                            <th>Ciudad</th>
-                            <th>Estado</th>
-                            <th>Fecha de Registro</th>
-                            <th>Acciones</th>
+                <table role="table" class="tabla-datos" id="tabla-clientes">
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <th scope="col" role="columnheader">Documento</th>
+                            <th scope="col" role="columnheader">Nombre Completo</th>
+                            <th scope="col" role="columnheader">Teléfono</th>
+                            <th scope="col" role="columnheader">Email</th>
+                            <th scope="col" role="columnheader">Ciudad</th>
+                            <th scope="col" role="columnheader">Estado</th>
+                            <th scope="col" role="columnheader">Fecha de Registro</th>
+                            <th scope="col" role="columnheader">Acciones</th>
                         </tr>
                     </thead>
-                    <tbody id="tbody-clientes">
-                        <tr class="fila-cargando">
+                    <tbody role="rowgroup" id="tbody-clientes">
+                        <tr role="row" class="fila-cargando">
                             <td colspan="8" class="text-center">
                             <div class="spinner-carga">
                                 <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">

@@ -451,8 +451,8 @@ class SistemaProveedores {
         
         if (this.proveedores.length === 0) {
             tbody.innerHTML = `
-                <tr>
-                    <td colspan="8" class="text-center" style="padding: 40px; color: #6c757d;">
+                <tr role="row">
+                    <td role="cell" colspan="8" class="text-center" style="padding: 40px; color: #6c757d;">
                         No se encontraron proveedores
                     </td>
                 </tr>
@@ -461,19 +461,19 @@ class SistemaProveedores {
         }
 
         tbody.innerHTML = this.proveedores.map(proveedor => `
-            <tr>
-                <td>${proveedor.numero_documento}</td>
-                <td>${proveedor.nombre}</td>
-                <td>${proveedor.telefono}</td>
-                <td>${proveedor.email}</td>
-                <td>${proveedor.ciudad}</td>
-                <td>
+            <tr role="row">
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">NIT de empresa</span><div class="catalogo-valor">${proveedor.numero_documento}</div></td>
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Nombre del proveedor</span><div class="catalogo-valor">${proveedor.nombre}</div></td>
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Teléfono</span><div class="catalogo-valor">${proveedor.telefono}</div></td>
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Correo</span><div class="catalogo-valor">${proveedor.email}</div></td>
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Ciudad</span><div class="catalogo-valor">${proveedor.ciudad}</div></td>
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Estado</span><div class="catalogo-valor">
                     <span class="estado-badge estado-${proveedor.estado}">
                         ${proveedor.estado}
                     </span>
-                </td>
-                <td>${this.formatearFecha(proveedor.fecha_registro)}</td>
-                <td>
+                </div></td>
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Fecha de registro</span><div class="catalogo-valor">${this.formatearFecha(proveedor.fecha_registro)}</div></td>
+                <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Acciones</span><div class="catalogo-valor">
                     <div class="acciones-tabla">
                         <button class="btn-accion btn-editar" onclick="sistemaProveedores.abrirModalEditar(${JSON.stringify(proveedor).replace(/"/g, '&quot;')})" title="Editar">
                             <svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="currentColor">
@@ -486,7 +486,7 @@ class SistemaProveedores {
                             </svg>
                         </button>
                     </div>
-                </td>
+                </div></td>
             </tr>
         `).join('');
     }
@@ -565,8 +565,8 @@ class SistemaProveedores {
         const tbody = document.getElementById('tbody-clientes');
         if (mostrar) {
             tbody.innerHTML = `
-                <tr class="fila-cargando">
-                    <td colspan="8" class="text-center">
+                <tr role="row" class="fila-cargando">
+                    <td role="cell" colspan="8" class="text-center">
                         <div class="spinner-carga">
                             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
                                 <path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q17 0 28.5 11.5T520-840q0 17-11.5 28.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160q133 0 226.5-93.5T800-480q0-17 11.5-28.5T840-520q17 0 28.5 11.5T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z"/>

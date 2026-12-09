@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/alerts.css">
     <link rel="stylesheet" href="/css/refinamiento.css">
 </head>
-<body>
+<body class="pagina-listado">
     <div class="contenedor-principal">
     
     <aside class="barra-lateral">
@@ -180,11 +180,11 @@
             <section class="controles-stock">
                 <div class="barra-acciones">
                     <div class="grupo-filtros">
-                        <input type="text" id="buscar-producto" placeholder="Buscar producto..." class="campo-busqueda">
-                        <select id="filtro-categoria" class="filtro-select">
+                        <input type="text" id="buscar-producto" aria-label="Buscar producto" placeholder="Buscar producto..." class="campo-busqueda">
+                        <select id="filtro-categoria" aria-label="Categoría" class="filtro-select">
                             <option value="">Todas las categorías</option>
                         </select>
-                        <select id="filtro-estado" class="filtro-select">
+                        <select id="filtro-estado" aria-label="Estado" class="filtro-select">
                             <option value="">Todos los estados</option>
                             <option value="disponible">Con stock</option>
                             <option value="bajo">Stock bajo</option>
@@ -211,21 +211,21 @@
             <!-- Tabla de productos -->
             <section class="tabla-stock">
                 <div class="contenedor-tabla">
-                    <table id="tabla-productos-stock">
-                        <thead>
-                            <tr>
-                                <th>Código</th>
-                                <th>Producto</th>
-                                <th>Categoría</th>
-                                <th>Stock Actual</th>
-                                <th>Stock Mínimo</th>
-                                <th>Estado</th>
-                                <th>Precio</th>
-                                <th>Acciones</th>
+                    <table role="table" id="tabla-productos-stock">
+                        <thead role="rowgroup">
+                            <tr role="row">
+                                <th scope="col" role="columnheader">Código</th>
+                                <th scope="col" role="columnheader">Producto</th>
+                                <th scope="col" role="columnheader">Categoría</th>
+                                <th scope="col" role="columnheader">Stock Actual</th>
+                                <th scope="col" role="columnheader">Stock Mínimo</th>
+                                <th scope="col" role="columnheader">Estado</th>
+                                <th scope="col" role="columnheader">Precio</th>
+                                <th scope="col" role="columnheader">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="tbody-productos">
-                            <tr class="fila-cargando">
+                        <tbody role="rowgroup" id="tbody-productos">
+                            <tr role="row" class="fila-cargando">
                                 <td colspan="8">
                                     <div class="indicador-carga">
                                         <svg class="spinner" viewBox="0 0 50 50">

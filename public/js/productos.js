@@ -214,8 +214,9 @@ function mostrarProductos(productos) {
     
     if (productos.length === 0) {
         const filaVacia = document.createElement('tr');
+        filaVacia.setAttribute('role', 'row');
         filaVacia.innerHTML = `
-            <td colspan="7" style="text-align: center; padding: 40px; color: #7f8c8d;">
+            <td role="cell" colspan="9" style="text-align: center; padding: 40px; color: #7f8c8d;">
                 No se encontraron productos
             </td>
         `;
@@ -225,6 +226,7 @@ function mostrarProductos(productos) {
 
 function crearFilaProducto(producto) {
     const fila = document.createElement('tr');
+    fila.setAttribute('role', 'row');
     
     // Determinar el estado visual
     let estadoClass = 'activo';
@@ -239,26 +241,26 @@ function crearFilaProducto(producto) {
     }
     
     fila.innerHTML = `
-        <td>${producto.codigo}</td>
-        <td>
+        <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Código</span><div class="catalogo-valor">${producto.codigo}</div></td>
+        <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Nombre</span><div class="catalogo-valor">
             <div class="producto-info">
                 <div class="nombre">${producto.nombre}</div>
                 ${producto.dimensiones ? `<small class="dimensiones">📏 ${producto.dimensiones}</small>` : ''}
                 ${producto.peso ? `<small class="peso">⚖️ ${producto.peso}kg</small>` : ''}
             </div>
-        </td>
-        <td>${capitalizarTexto(producto.categoria)}</td>
-        <td class="precio-venta">${formatearPrecioCOP(producto.precio)}</td>
-        <td class="precio-compra">${formatearPrecioCOP(producto.precioCompra)}</td>
-        <td>
+        </div></td>
+        <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Categoría</span><div class="catalogo-valor">${capitalizarTexto(producto.categoria)}</div></td>
+        <td role="cell" class="precio-venta"><span class="catalogo-etiqueta" aria-hidden="true">Precio de venta</span><div class="catalogo-valor">${formatearPrecioCOP(producto.precio)}</div></td>
+        <td role="cell" class="precio-compra"><span class="catalogo-etiqueta" aria-hidden="true">Precio de compra</span><div class="catalogo-valor">${formatearPrecioCOP(producto.precioCompra)}</div></td>
+        <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Stock</span><div class="catalogo-valor">
             <div class="stock-info">
                 <span class="stock-actual">${producto.stock}</span>
                 <small class="stock-minimo">Min: ${producto.stockMinimo}</small>
             </div>
-        </td>
-        <td class="ubicacion">${producto.ubicacion || 'Sin asignar'}</td>
-        <td><span class="estado ${estadoClass}">${estadoTexto}</span></td>
-        <td>
+        </div></td>
+        <td role="cell" class="ubicacion"><span class="catalogo-etiqueta" aria-hidden="true">Ubicación</span><div class="catalogo-valor">${producto.ubicacion || 'Sin asignar'}</div></td>
+        <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Estado</span><div class="catalogo-valor"><span class="estado ${estadoClass}">${estadoTexto}</span></div></td>
+        <td role="cell"><span class="catalogo-etiqueta" aria-hidden="true">Acciones</span><div class="catalogo-valor">
             <div class="acciones">
                 <button class="btn-accion editar" data-action="editar-producto" data-id="${producto.id}" data-nombre="${producto.nombre}" title="Editar">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -271,7 +273,7 @@ function crearFilaProducto(producto) {
                     </svg>
                 </button>
             </div>
-        </td>
+        </div></td>
     `;
     
     return fila;
