@@ -116,20 +116,26 @@
     <main class="area-contenido gestion-contenido">
 <h1>Reporte de ventas</h1>
 <form id="filtros-reporte" class="filtros-container opciones-gestion">
-    <label>Desde <input type="date" name="desde" required></label>
-    <label>Hasta <input type="date" name="hasta" required></label>
-    <label>Agrupar por <select name="agrupado_por"><option value="dia">Día</option><option value="semana">Semana</option><option value="mes">Mes</option></select></label>
-    <button class="btn-primario">Consultar</button>
+    <label for="reporte-desde">Desde <input type="date" id="reporte-desde" name="desde" required></label>
+    <label for="reporte-hasta">Hasta <input type="date" id="reporte-hasta" name="hasta" required></label>
+    <label for="reporte-grupo">Agrupar por <select id="reporte-grupo" name="agrupado_por"><option value="dia">Día</option><option value="semana">Semana</option><option value="mes">Mes</option></select></label>
+    <button type="submit" class="btn-primario">Consultar</button>
 </form>
 <p id="estado-gestion" role="status"></p>
 <section id="resultado-gestion" hidden>
     <dl id="indicadores" class="indicadores-gestion"></dl>
+    <div id="reporte-sin-ventas" class="seccion-ajustes" role="status" hidden>
+        <h2>No hay ventas completadas en este período</h2>
+        <p>Selecciona otro intervalo de fechas para consultar más ventas.</p>
+    </div>
+    <div id="detalle-reporte-ventas" hidden>
     <h2>Ventas por período</h2>
     <div class="tabla-container" tabindex="0" role="region" aria-label="Ventas por período">
         <table><thead><tr><th>Período</th><th>Ventas</th><th>Importe total</th><th>Venta promedio</th></tr></thead><tbody id="filas-reporte"></tbody></table>
     </div>
     <h2>Métodos de pago</h2>
     <dl id="metodos-reporte" class="indicadores-gestion"></dl>
+    </div>
 </section>
     </main>
 </div>

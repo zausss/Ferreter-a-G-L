@@ -84,6 +84,10 @@ if (pantalla === 'reporte-ventas') {
             ['Ventas completadas', resumen.total_ventas], ['Importe total', pesos.format(resumen.total_monto)],
             ['Venta promedio', pesos.format(resumen.promedio_venta)],
         ]);
+        const hayVentas = reporte.datos.length > 0;
+        document.getElementById('reporte-sin-ventas').hidden = hayVentas;
+        document.getElementById('detalle-reporte-ventas').hidden = !hayVentas;
+        if (!hayVentas) return;
         filas(reporte.datos.map(fila => [fila.fecha, fila.cantidad_ventas, pesos.format(fila.monto_total), pesos.format(fila.promedio)]),
             4, 'No hay ventas completadas en este intervalo.');
         const metodos = Object.entries(resumen.ventas_por_metodo).map(([metodo, cantidad]) => [pago[metodo] || metodo, cantidad]);
