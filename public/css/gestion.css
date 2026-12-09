@@ -1,0 +1,45 @@
+.gestion-contenido h1 { margin-block: 0 1.25rem; }
+.gestion-contenido h2 { margin-block: 1.5rem 0.75rem; }
+
+.opciones-gestion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.opciones-gestion label { display: grid; gap: 0.375rem; flex: 1 1 10rem; }
+.opciones-gestion :is(input, select) {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem;
+    border: 1px solid #8994aa;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--texto-principal);
+    font: inherit;
+}
+
+.indicadores-gestion:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin-block: 0 1rem;
+}
+
+.indicadores-gestion > div, .seccion-ajustes {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.indicadores-gestion dt { color: var(--texto-secundario); }
+.indicadores-gestion dd { margin: 0.25rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.seccion-ajustes { margin-bottom: 0.75rem; }
+.seccion-ajustes h2 { margin-top: 0; }
+.gestion-contenido table { width: 100%; border-collapse: collapse; background: #fff; }
+.gestion-contenido :is(th, td) { padding: 0.75rem; text-align: start; border-bottom: 1px solid var(--border-color); }
+.gestion-contenido .btn-primario { min-height: 44px; text-decoration: none; }
+.gestion-contenido .btn-primario:disabled { opacity: 0.65; cursor: wait; }

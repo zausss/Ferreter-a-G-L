@@ -990,6 +990,17 @@ class VentaController {
     static async reporteVentas(req, res) {
         try {
             const { desde, hasta, agrupado_por = 'dia' } = req.query;
+            const fechaValida = fecha => typeof fecha === 'string' &&
+                /^\d{4}-\d{2}-\d{2}$/.test(fecha) &&
+                !fecha.startsWith('0000') &&
+                !Number.isNaN(Date.parse(fecha)) &&
+                new Date(fecha).toISOString().slice(0, 10) === fecha;
+            if ((desde !== undefined && !fechaValida(desde)) ||
+                (hasta !== undefined && !fechaValida(hasta)) ||
+                (desde && hasta && desde > hasta) ||
+                !['dia', 'semana', 'mes'].includes(agrupado_por)) {
+                return res.status(400).json({ success: false, message: 'Revisa el intervalo y la agrupación.' });
+            }
             
             let whereConditions = ["estado = 'completada'"];
             let queryParams = [];
@@ -1002,14 +1013,14 @@ class VentaController {
             }
             if (hasta) {
                 paramCount++;
-                whereConditions.push(`fecha_venta <= $${paramCount}`);
+                whereConditions.push(`fecha_venta < $${paramCount}::date + INTERVAL '1 day'`);
                 queryParams.push(hasta);
             }
             
             const whereClause = `WHERE ${whereConditions.join(' AND ')}`;
             
             const query = `
-                SELECT fecha_venta, total, metodo_pago, estado
+                SELECT fecha_venta::date::text AS fecha_reporte, total, metodo_pago, estado
                 FROM ventas 
                 ${whereClause}
                 ORDER BY fecha_venta
@@ -1018,7 +1029,7 @@ class VentaController {
             const result = await pool.query(query, queryParams);
             
             // Procesar datos para el reporte
-            const reporte = this.procesarReporteVentas(result.rows, agrupado_por);
+            const reporte = VentaController.procesarReporteVentas(result.rows, agrupado_por);
             
             res.json({
                 success: true,
@@ -1076,7 +1087,7 @@ class VentaController {
         };
         
         ventas.forEach(venta => {
-            const fecha = new Date(venta.fecha_venta);
+            const fecha = new Date(`${venta.fecha_reporte}T00:00:00Z`);
             let clave;
             
             switch (agrupado_por) {
@@ -1085,11 +1096,11 @@ class VentaController {
                     break;
                 case 'semana':
                     const inicioSemana = new Date(fecha);
-                    inicioSemana.setDate(fecha.getDate() - fecha.getDay());
+                    inicioSemana.setUTCDate(fecha.getUTCDate() - fecha.getUTCDay());
                     clave = inicioSemana.toISOString().split('T')[0];
                     break;
                 case 'mes':
-                    clave = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}`;
+                    clave = `${fecha.getUTCFullYear()}-${String(fecha.getUTCMonth() + 1).padStart(2, '0')}`;
                     break;
                 default:
                     clave = fecha.toISOString().split('T')[0];

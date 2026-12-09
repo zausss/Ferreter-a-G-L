@@ -58,6 +58,9 @@ app.use(cookieParser());
 
 // Servir archivos estáticos
 app.use(express.static(path.join(__dirname, 'public')));
+app.get(['/reporte-ventas.html', '/reporte-inventario.html', '/configuracion.html'], verificarToken, (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', path.basename(req.path)));
+});
 app.use(express.static(path.join(__dirname, 'views')));
 
 // Manejar favicon

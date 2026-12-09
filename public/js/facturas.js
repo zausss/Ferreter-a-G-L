@@ -10,6 +10,9 @@ class SistemaFacturas {
         this.configurarEventListeners();
         this.cargarFacturas();
         this.cargarConfiguracionEmpresa();
+        if (window.location.hash === '#configurar-empresa') {
+            this.abrirConfiguracionEmpresa();
+        }
     }
 
     configurarEventListeners() {
