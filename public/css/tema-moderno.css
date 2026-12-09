@@ -5,7 +5,7 @@
 /* Variables del tema moderno */
 :root {
     /* Gradientes principales */
-    --gradiente-primario: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradiente-primario: #155773;
     --gradiente-secundario: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
     --gradiente-warning: linear-gradient(135deg, #ffa726 0%, #ff7043 100%);
     --gradiente-info: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);

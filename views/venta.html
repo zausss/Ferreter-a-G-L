@@ -20,7 +20,7 @@
             <nav class="navegacion-barra-lateral">
                 <ul>
                     <li>
-                        <a href="menu.html" class="item-navegacion activo">
+                        <a href="menu.html" class="item-navegacion">
                             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z"/></svg>
                             <span>Inicio</span>
                         </a>
@@ -52,7 +52,7 @@
                             <span class="icono-adicional">+</span>
                         </a>
                         <ul class="submenu" id="submenu-ventas">
-                            <li><a href="venta.html">Nueva Venta</a></li>
+                            <li><a href="venta.html" aria-current="page">Nueva Venta</a></li>
                             <li><a href="facturas.html">Gestión de facturas</a></li>
                         </ul>
                     </li>
@@ -254,7 +254,7 @@
                     </div>
                 </div>
 
-                <!-- Resumen de Venta -->
+                <!-- Totales y cobro -->
                 <div class="resumen-venta">
                     <div class="totales">
                         <div class="total-item">
@@ -290,11 +290,11 @@
                         
                         <div class="pago-efectivo" id="pago-efectivo">
                             <div class="campo-grupo">
-                                <label>Monto Recibido:</label>
+                                <label for="monto-recibido">Monto Recibido:</label>
                                 <input type="number" id="monto-recibido" placeholder="$0">
                             </div>
                             <div class="campo-grupo">
-                                <label>Cambio:</label>
+                                <label for="cambio">Cambio:</label>
                                 <input type="text" id="cambio" readonly>
                             </div>
                         </div>

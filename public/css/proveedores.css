@@ -418,7 +418,7 @@
 
 /* ===== HEADER DEL MODAL ===== */
 .modal-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #155773;
     color: white;
     padding: 25px 30px;
     border-radius: 20px 20px 0 0;

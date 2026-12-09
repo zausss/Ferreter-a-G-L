@@ -112,7 +112,7 @@ input[type="password"]:focus {
 .boton-login {
     width: 100%;
     padding: 12px 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradiente moderno */
+    background: #155773; /* Gradiente moderno */
     color: white; /* Texto blanco */
     border: none;
     border-radius: 8px; /* Bordes redondeados */

@@ -37,7 +37,7 @@
 
 /* Botón Nueva Categoría */
 .btn-nueva-categoria {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #155773;
     color: white;
     border: none;
     padding: 12px 24px;
@@ -140,7 +140,7 @@
 }
 
 .categorias-tabla thead {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #155773;
     color: white;
 }
 
@@ -316,7 +316,7 @@
     align-items: center;
     padding: 2rem;
     border-bottom: 1px solid #e5e7eb;
-    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background:#155773;
     color: white;
     border-radius: 12px 12px 0 0;
 }

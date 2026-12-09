@@ -2108,3 +2108,66 @@
         font-size: 16px;
     }
 }
+
+/* Mantener el cobro al alcance durante la carga de productos. */
+.ventas-container .tabla-carrito-container {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.area-contenido .ventas-container > :is(.seccion-cliente, .seccion-productos, .carrito-compras, .resumen-venta) {
+    min-width: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.ventas-container > .resumen-venta .total-final {
+    padding: 0.75rem;
+    color: var(--texto-principal);
+    background: var(--senal-fondo);
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ventas-container > .resumen-venta .acciones-venta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ventas-container > .resumen-venta .acciones-venta button {
+    min-width: 0;
+    white-space: normal;
+}
+
+@media (min-width: 1100px) {
+    .area-contenido .ventas-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .ventas-container > .ventas-header { grid-column: 1 / -1; }
+
+    .ventas-container > :is(.seccion-cliente, .seccion-productos, .carrito-compras) {
+        grid-column: 1;
+    }
+
+    .ventas-container > .resumen-venta {
+        position: sticky;
+        top: 1rem;
+        grid-column: 2;
+        grid-row: 2 / span 3;
+    }
+
+    .ventas-container > :is(.ventas-header, .seccion-cliente, .seccion-productos, .carrito-compras, .resumen-venta) {
+        margin-block: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .ventas-container > .resumen-venta .acciones-venta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -60,3 +60,6 @@ test-*.js
 # Archivos de respaldo
 *.backup
 *.bak
+
+# Artefactos locales de Understand Anything y pruebas de navegador
+/.ua/

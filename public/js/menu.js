@@ -438,7 +438,7 @@ async function cargarInformacionVentas() {
             if (data.exito) {
                 // Actualizar total ventas hoy
                 const ventasHoyElement = document.querySelector('.tarjeta:nth-child(2) .valor-tarjeta');
-                if (ventasHoyElement && data.estadisticas.ventas_hoy) {
+                if (ventasHoyElement && data.estadisticas.ventas_hoy != null) {
                     ventasHoyElement.textContent = '$' + data.estadisticas.ventas_hoy.toLocaleString('es-CO', {minimumFractionDigits: 2});
                 }
 
