@@ -44,6 +44,40 @@
 .gestion-contenido .btn-primario { min-height: 44px; text-decoration: none; }
 .gestion-contenido .btn-primario:disabled { opacity: 0.65; cursor: wait; }
 
+.acciones-inventario {
+    align-items: center;
+}
+
+.acciones-inventario :is(.btn-primario, .btn-secundario) {
+    box-sizing: border-box;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.acciones-inventario .btn-secundario {
+    border-color: #8994aa;
+    color: var(--texto-principal);
+    background: #fff;
+    text-decoration: none;
+}
+
+.acciones-inventario .btn-secundario:hover {
+    border-color: var(--border-focus);
+    background: var(--senal-fondo);
+    box-shadow: none;
+    transform: none;
+}
+
+@media (max-width: 440px) {
+    .acciones-inventario :is(.btn-primario, .btn-secundario) { width: 100%; }
+}
+
 #filtros-reporte {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
